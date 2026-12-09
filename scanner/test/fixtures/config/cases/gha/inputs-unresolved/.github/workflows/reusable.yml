@@ -1,0 +1,17 @@
+name: reusable-test
+on:
+  workflow_call:
+    inputs:
+      node:
+        type: string
+        default: "18"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go || '1.21' }}

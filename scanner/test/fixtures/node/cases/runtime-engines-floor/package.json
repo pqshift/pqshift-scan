@@ -1,0 +1,6 @@
+{
+  "name": "lib-with-support-floor",
+  "version": "3.1.0",
+  "description": "A library that also supports old Node; engines is a floor, so no bump finding.",
+  "engines": { "node": ">=12" }
+}

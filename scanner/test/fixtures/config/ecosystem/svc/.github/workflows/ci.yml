@@ -1,0 +1,9 @@
+name: ci
+on: push
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    container:
+      image: node:22.20.0-bookworm
+    steps:
+      - run: npm test

@@ -1,0 +1,15 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21) // pqshift:expect java.runtime.no-hybrid-pq
+    }
+}
+
+dependencies {
+    implementation 'org.bouncycastle:bctls-jdk18on:1.78'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+}

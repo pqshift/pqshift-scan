@@ -1,0 +1,3 @@
+[dependencies]
+# pqshift:expect-next rust.cargo.rustls-ring-only
+quinn = { version = "0.11", default-features = false, features = ["rustls-ring", "runtime-tokio"] }

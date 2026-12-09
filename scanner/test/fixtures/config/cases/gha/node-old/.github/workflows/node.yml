@@ -1,0 +1,21 @@
+name: Node CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18.x  # pqshift:expect config.ci.node-runtime-old
+        cache: npm
+    - run: npm ci
+    - run: npm test
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 'lts/*'
+    - run: npm publish

@@ -1,0 +1,2 @@
+# pqshift:expect-next java.runtime.no-hybrid-pq
+java temurin-17.0.13+11

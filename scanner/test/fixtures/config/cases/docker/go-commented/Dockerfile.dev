@@ -1,0 +1,6 @@
+# Old image, kept for reference:
+# FROM golang:1.19
+FROM golang:1.25-alpine
+WORKDIR /app
+RUN go install github.com/air-verse/air@latest
+CMD ["air"]

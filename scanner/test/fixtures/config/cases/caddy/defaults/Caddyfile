@@ -1,0 +1,10 @@
+api.example.com {
+    tls internal
+    encode gzip
+    reverse_proxy localhost:9000
+}
+pq.example.com {
+    tls {
+        curves x25519mlkem768 x25519
+    }
+}

@@ -1,0 +1,5 @@
+Host *.corp.example.com
+    User deploy
+# pqshift:expect-next config.ssh.kex-prefers-classical
+    KexAlgorithms ^curve25519-sha256
+    IdentityFile ~/.ssh/id_ed25519

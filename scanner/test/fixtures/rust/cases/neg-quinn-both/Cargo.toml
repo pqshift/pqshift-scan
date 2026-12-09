@@ -1,0 +1,2 @@
+[dependencies]
+quinn = { version = "0.11", features = ["rustls-ring", "rustls-aws-lc-rs"] }

@@ -1,0 +1,4 @@
+Host legacy-switch
+    HostName 10.0.0.5
+    KexAlgorithms +diffie-hellman-group14-sha256
+    HostKeyAlgorithms +ssh-rsa

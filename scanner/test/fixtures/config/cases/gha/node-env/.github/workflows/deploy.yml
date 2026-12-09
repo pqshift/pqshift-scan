@@ -1,0 +1,15 @@
+name: deploy
+on:
+  workflow_dispatch:
+env:
+  NODE_VERSION: "20"  # pqshift:expect config.ci.node-runtime-old
+  REGISTRY: ghcr.io
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm ci && npm run deploy

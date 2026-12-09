@@ -1,0 +1,2 @@
+# Server-side ^ only reorders; the client's preference decides.
+KexAlgorithms ^curve25519-sha256

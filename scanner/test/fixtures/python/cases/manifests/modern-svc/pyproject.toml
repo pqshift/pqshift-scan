@@ -1,0 +1,13 @@
+[project]
+name = "paramiko-tools"
+version = "1.4.0"
+description = "Helpers around paramiko and cryptography"
+keywords = ["paramiko", "cryptography", "ssh"]
+requires-python = ">=3.8"
+dependencies = [
+    "paramiko>=5.1,<6",
+    "cryptography>=46",
+]
+
+[project.optional-dependencies]
+tls = ["pyOpenSSL>=25.1"]

@@ -1,0 +1,6 @@
+[packages]
+cryptography = "*"
+paramiko = {version = "<5.1"}
+
+[requires]
+python_version = "3.12"

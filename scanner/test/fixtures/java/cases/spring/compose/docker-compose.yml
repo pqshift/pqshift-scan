@@ -1,0 +1,8 @@
+services:
+  api:
+    image: acme/api:1.4.2
+    environment:
+      SERVER_SSL_ENABLED_PROTOCOLS: TLSv1.2
+      JAVA_TOOL_OPTIONS: "-Djdk.tls.namedGroups=x25519"
+    ports:
+      - "8443:8443"

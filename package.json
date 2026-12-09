@@ -1,0 +1,37 @@
+{
+  "name": "pqshift-scan",
+  "version": "0.2.0",
+  "description": "Find code and config that blocks hybrid post-quantum TLS and SSH, and prove a fix with real handshakes.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "homepage": "https://pqshift.dev",
+  "repository": { "type": "git", "url": "git+https://github.com/pqshift/pqshift-scan.git" },
+  "bugs": "https://github.com/pqshift/pqshift-scan/issues",
+  "keywords": ["post-quantum", "pqc", "ml-kem", "x25519mlkem768", "tls", "ssh", "sarif", "security", "scanner"],
+  "engines": { "node": ">=22" },
+  "bin": { "pqshift-scan": "dist/main.js" },
+  "exports": { ".": "./dist/index.js" },
+  "files": ["dist", "proof/probe", "LICENSE", "NOTICE", "README.md"],
+  "scripts": {
+    "build": "esbuild cli/main.ts cli/index.ts --bundle --platform=node --format=esm --target=node22 --packages=external --outdir=dist",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "scan": "node dist/main.js",
+    "bench": "tsx scanner/bench/run.ts",
+    "vet:probe": "cd proof/probe/pqprobe && go vet . && CGO_ENABLED=0 go build -o /dev/null ."
+  },
+  "dependencies": {
+    "fast-glob": "^3.3.3",
+    "tree-sitter-wasms": "0.1.13",
+    "web-tree-sitter": "0.25.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.27.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

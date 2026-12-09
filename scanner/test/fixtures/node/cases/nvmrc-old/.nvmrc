@@ -1,0 +1,3 @@
+# pinned for the CI image
+# pqshift:expect-next node.runtime.no-hybrid-pq
+20.18.0

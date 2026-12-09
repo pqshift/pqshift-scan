@@ -1,0 +1,5 @@
+Include /etc/ssh/sshd_config.d/*.conf
+KexAlgorithms +mlkem768x25519-sha256
+Match User git
+    AllowTcpForwarding no
+    # KexAlgorithms diffie-hellman-group14-sha1

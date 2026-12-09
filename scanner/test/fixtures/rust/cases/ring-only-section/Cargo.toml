@@ -1,0 +1,8 @@
+[package]
+name = "b"
+
+# pqshift:expect-next rust.cargo.rustls-ring-only
+[dependencies.rustls]
+version = "0.23"
+default-features = false
+features = ["ring", "tls12"]

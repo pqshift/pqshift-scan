@@ -1,0 +1,5 @@
+# Pinned by ops in 2022, do not bump without a change ticket
+requests==2.28.1
+cryptography==38.0.4
+paramiko==2.12.0  # pqshift:expect python.paramiko.no-pq-kex
+PyJWT[crypto]==2.6.0

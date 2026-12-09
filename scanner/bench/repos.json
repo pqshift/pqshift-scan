@@ -1,0 +1,22 @@
+[
+  { "repo": "caddyserver/caddy", "language": "go" },
+  { "repo": "traefik/traefik", "language": "go" },
+  { "repo": "etcd-io/etcd", "language": "go" },
+  { "repo": "minio/minio", "language": "go" },
+  { "repo": "prometheus/prometheus", "language": "go" },
+  { "repo": "psf/requests", "language": "python" },
+  { "repo": "urllib3/urllib3", "language": "python" },
+  { "repo": "paramiko/paramiko", "language": "python" },
+  { "repo": "django/django", "language": "python" },
+  { "repo": "encode/httpx", "language": "python" },
+  { "repo": "nodejs/undici", "language": "node" },
+  { "repo": "axios/axios", "language": "node" },
+  { "repo": "panva/jose", "language": "node" },
+  { "repo": "digitalbazaar/forge", "language": "node" },
+  { "repo": "auth0/node-jsonwebtoken", "language": "node" },
+  { "repo": "netty/netty", "language": "java" },
+  { "repo": "square/okhttp", "language": "java" },
+  { "repo": "apache/tomcat", "language": "java" },
+  { "repo": "jwtk/jjwt", "language": "java" },
+  { "repo": "spring-projects/spring-boot", "language": "java" }
+]

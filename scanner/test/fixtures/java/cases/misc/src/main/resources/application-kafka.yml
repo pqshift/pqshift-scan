@@ -1,0 +1,16 @@
+spring:
+  kafka:
+    bootstrap-servers: kafka-0.kafka:9093
+    ssl:
+      # pqshift:expect-next java.tls.protocols-tls12-only
+      protocol: TLSv1.2
+      trust-store-location: file:/etc/kafka/truststore.jks
+server:
+  ssl:
+    enabledProtocols:
+      - TLSv1.3
+      - TLSv1.2
+acme:
+  outbound:
+    ssl:
+      enabled-protocols: TLSv1.2

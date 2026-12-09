@@ -1,0 +1,58 @@
+name: pqshift scan
+description: Find code and config that blocks hybrid post-quantum TLS and SSH, and report it to code scanning.
+author: pqshift
+branding:
+  icon: shield
+  color: green
+inputs:
+  path:
+    description: Directory to scan.
+    default: "."
+  fail-on:
+    description: Fail the step when a finding at or above this severity exists (high, medium, low, none).
+    default: none
+  upload-sarif:
+    description: "Upload results to GitHub code scanning. Needs `security-events: write`."
+    default: "true"
+  sarif-file:
+    description: Where to write the SARIF report.
+    default: pqshift.sarif
+outputs:
+  findings:
+    description: Number of findings.
+    value: ${{ steps.scan.outputs.findings }}
+  high:
+    description: Number of high-severity findings.
+    value: ${{ steps.scan.outputs.high }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+    - name: Build scanner
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund --ignore-scripts && npm run build
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+      run: |
+        node "$GITHUB_ACTION_PATH/dist/main.js" "$SCAN_PATH" --format sarif --output "$SARIF_FILE"
+        node "$GITHUB_ACTION_PATH/dist/main.js" "$SCAN_PATH"
+    - name: Upload to code scanning
+      if: ${{ inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: pqshift
+    - name: Check severity
+      if: ${{ inputs.fail-on != 'none' }}
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: node "$GITHUB_ACTION_PATH/dist/main.js" "$SCAN_PATH" --format json --output /dev/null --fail-on "$FAIL_ON"

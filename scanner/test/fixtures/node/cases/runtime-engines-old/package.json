@@ -1,0 +1,11 @@
+{
+  "name": "billing-api",
+  "version": "3.4.1",
+  "private": true,
+  "//": "pqshift:expect-next node.runtime.no-hybrid-pq",
+  "engines": { "node": "^18.17.0" },
+  "dependencies": {
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

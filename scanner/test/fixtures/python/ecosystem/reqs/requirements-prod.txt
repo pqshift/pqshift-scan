@@ -1,0 +1,5 @@
+-r requirements-base.txt
+--index-url https://pypi.org/simple
+cryptography==44.0.2 ; python_version >= "3.9"
+pyOpenSSL==24.2.1
+paramiko[invoke]>=3.4,<4  # old SFTP client

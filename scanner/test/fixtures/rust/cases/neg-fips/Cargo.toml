@@ -1,0 +1,2 @@
+[dependencies]
+rustls = { version = "0.23.46", default-features = false, features = ["fips", "std"] }

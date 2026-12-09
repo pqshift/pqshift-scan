@@ -1,0 +1,11 @@
+{
+  "name": "edge-gateway",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "dependencies": {
+    "fastify": "^5.2.0"
+  }
+}

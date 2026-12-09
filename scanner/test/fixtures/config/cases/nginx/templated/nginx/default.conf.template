@@ -1,0 +1,5 @@
+server {
+    listen 443 ssl;
+    ssl_ecdh_curve ${NGINX_ECDH_CURVE};
+    ssl_protocols ${NGINX_SSL_PROTOCOLS};
+}

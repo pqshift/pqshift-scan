@@ -1,0 +1,8 @@
+[versions]
+bouncycastle = "1.81"
+kotlin = "2.2.20"
+
+[libraries]
+bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+bctls = { module = "org.bouncycastle:bctls-jdk18on", version = "1.80" }
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }

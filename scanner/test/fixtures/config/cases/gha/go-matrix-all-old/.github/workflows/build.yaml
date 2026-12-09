@@ -1,0 +1,17 @@
+name: build
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        go-version:
+          - 1.21.x  # pqshift:expect config.ci.go-runtime-old
+          - 1.22.x  # pqshift:expect config.ci.go-runtime-old
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+      - run: make build

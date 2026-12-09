@@ -1,0 +1,3 @@
+Host gitlab
+# pqshift:expect-next config.ssh.kex-classical
+  KexAlgorithms=ecdh-sha2-nistp384,diffie-hellman-group-exchange-sha256

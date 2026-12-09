@@ -1,0 +1,10 @@
+version = 3
+
+[[package]]
+name = "ring"
+version = "0.17.8"
+
+# pqshift:expect-next rust.rustls.old
+[[package]]
+name = "rustls"
+version = "0.22.4"

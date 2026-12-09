@@ -1,0 +1,8 @@
+[package]
+name = "a"
+version = "0.1.0"
+
+[dependencies]
+# pqshift:expect-next rust.cargo.rustls-ring-only
+rustls = { version = "0.23.46", features = ["ring", "std"], default-features = false }
+serde = "1"

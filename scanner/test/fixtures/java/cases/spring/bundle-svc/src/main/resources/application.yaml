@@ -1,0 +1,17 @@
+spring:
+  ssl:
+    bundle:
+      jks:
+        partner:
+          keystore:
+            location: classpath:partner.p12
+            password: ${PARTNER_PW}
+          options:
+            # pqshift:expect-next java.tls.protocols-tls12-only
+            enabled-protocols: [TLSv1.2]
+  rabbitmq:
+    host: mq.internal
+    ssl:
+      enabled: true
+      # pqshift:expect-next java.tls.protocols-tls12-only
+      algorithm: TLSv1.2

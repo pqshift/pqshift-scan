@@ -1,0 +1,4 @@
+# pqshift:expect-next config.docker.java-runtime-old
+FROM amazoncorretto:11-al2023-headless
+COPY build/libs/service.jar /service.jar
+ENTRYPOINT ["java", "-jar", "/service.jar"]

@@ -1,0 +1,16 @@
+server:
+  ssl:
+    enabled: true
+    enabled-protocols: TLSv1.3,TLSv1.2
+    ciphers:
+      - TLS_AES_256_GCM_SHA384
+      - TLS_AES_128_GCM_SHA256
+      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+---
+spring:
+  config:
+    activate:
+      on-profile: legacy
+server:
+  ssl:
+    protocol: TLSv1.2
